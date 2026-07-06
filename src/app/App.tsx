@@ -147,83 +147,163 @@ const deals = [
   },
 ];
 
-const menuData: Record<string, { name: string; price: string }[]> = {
+const menuData: Record<
+  string,
+  { name: string; price: string; image: string }[]
+> = {
   Burgers: [
-    { name: 'Patty Burger', price: 'Rs 230' },
-    { name: 'Tikka Masala Burger', price: 'Rs 270' },
-    { name: 'Grilled Burger', price: 'Rs 299' },
-    { name: 'Pizza Burger', price: 'Rs 300' },
-    { name: 'Zinger Burger', price: 'Rs 350' },
-    { name: 'Jalapeno Burger', price: 'Rs 370' },
-    { name: 'Tower Burger', price: 'Rs 450' },
-    { name: 'Dynamite Burger', price: 'Rs 450' },
+    {
+      name: 'Patty Burger',
+      price: 'Rs 230',
+      image: '/assets/images/patty.png',
+    },
+    {
+      name: 'Tikka Masala Burger',
+      price: 'Rs 270',
+      image: '/assets/images/tikka.png',
+    },
+    {
+      name: 'Grilled Burger',
+      price: 'Rs 299',
+      image: '/assets/images/grillburger.png',
+    },
+    {
+      name: 'Pizza Burger',
+      price: 'Rs 300',
+      image: '/assets/images/pizzaburger.png',
+    },
+    {
+      name: 'Zinger Burger',
+      price: 'Rs 350',
+      image: '/assets/images/zinger.png',
+    },
+    {
+      name: 'Jalapeno Burger',
+      price: 'Rs 370',
+      image: '/assets/images/jalepeno.png',
+    },
+    {
+      name: 'Tower Burger',
+      price: 'Rs 450',
+      image: '/assets/images/tower.png',
+    },
+    {
+      name: 'Dynamite Burger',
+      price: 'Rs 450',
+      image: '/assets/images/dynamite.png',
+    },
   ],
   'Classic Pizzas': [
-    { name: 'Chicken Tikka', price: '370 / 730 / 1050 / 1399' },
-    { name: 'Chicken Fajita', price: '370 / 730 / 1050 / 1399' },
-    { name: 'Hot & Spicy', price: '370 / 730 / 1050 / 1399' },
-    { name: 'The Euro', price: '370 / 730 / 1050 / 1399' },
-    { name: 'Chicken Tandoori', price: '370 / 730 / 1050 / 1399' },
-    { name: 'Cheese Lovers', price: '350 / 700 / 1000 / 1300' },
-    { name: 'Vegetarian', price: '350 / 700 / 1000 / 1250' },
+    {
+      name: 'Chicken Tikka',
+      price: '370 / 730 / 1050 / 1399',
+      image: '/assets/images/tikkapizza.png',
+    },
+    {
+      name: 'Chicken Fajita',
+      price: '370 / 730 / 1050 / 1399',
+      image: '/assets/images/fajita.png',
+    },
+    // { name: 'Hot & Spicy', price: '370 / 730 / 1050 / 1399' },
+    // { name: 'The Euro', price: '370 / 730 / 1050 / 1399' },
+    // { name: 'Chicken Tandoori', price: '370 / 730 / 1050 / 1399' },
+    // { name: 'Cheese Lovers', price: '350 / 700 / 1000 / 1300' },
+    // { name: 'Vegetarian', price: '350 / 700 / 1000 / 1250' },
   ],
   'Special Pizzas': [
-    { name: 'Big Bite Special', price: '430 / 780 / 1150 / 1499' },
-    { name: 'Chicken Supreme', price: '430 / 780 / 1150 / 1499' },
-    { name: 'Malai Boti', price: '450 / 850 / 1250 / 1650' },
-    { name: 'Bihari Kebab', price: '480 / 850 / 1300 / 1700' },
-    { name: 'Royal Crust', price: '500 / 999 / 1400 / 1699' },
-    { name: 'Kebab Stuffed Crust', price: '999 / 1400 / 1750' },
-    { name: 'Cheese Stuffed Crust', price: '999 / 1400 / 1750' },
-    { name: 'New York Stuffed Crust', price: '999 / 1400 / 1750' },
-    { name: 'Lava Pizza', price: '1250 / 1550 / 1950' },
-    { name: 'Square Pizza', price: '1000 / 1300' },
+    // { name: 'Big Bite Special', price: '430 / 780 / 1150 / 1499' },
+    {
+      name: 'Chicken Supreme',
+      price: '430 / 780 / 1150 / 1499',
+      image: '/assets/images/supreme.png',
+    },
+    // { name: 'Malai Boti', price: '450 / 850 / 1250 / 1650'},
+    // { name: 'Bihari Kebab', price: '480 / 850 / 1300 / 1700' },
+    {
+      name: 'Royal Crust',
+      price: '500 / 999 / 1400 / 1699',
+      image: '/assets/images/royalpizza.png',
+    },
+    {
+      name: 'Kebab Stuffed Crust',
+      price: '999 / 1400 / 1750',
+      image: '/assets/images/2kebab.png',
+    },
+    {
+      name: 'Cheese Stuffed Crust',
+      price: '999 / 1400 / 1750',
+      image: '/assets/images/cheesestuff.png',
+    },
+    // { name: 'New York Stuffed Crust', price: '999 / 1400 / 1750' },
+    {
+      name: 'Lava Pizza',
+      price: '1250 / 1550 / 1950',
+      image: '/assets/images/lava.png',
+    },
+    // { name: 'Square Pizza', price: '1000 / 1300' },
   ],
-  Fries: [
-    { name: 'French Fries', price: '250 / 350' },
-    { name: 'Mayo Garlic Fries', price: '300 / 400' },
-    { name: 'Masala Fries', price: '250 / 350' },
-    { name: 'Loaded Fries', price: '350 / 550' },
-    { name: 'Cheese Fries', price: '350 / 450' },
-  ],
-  'Rolls & Shawarma': [
-    { name: 'Chicken Shawarma', price: 'Rs 190' },
-    { name: 'Chicken Paratha Roll', price: 'Rs 250' },
-    { name: 'Zinger Shawarma', price: 'Rs 290' },
-    { name: 'Zinger Paratha Roll', price: 'Rs 300' },
-    { name: 'Malai Boti Shawarma', price: 'Rs 250' },
-    { name: 'Pizza Paratha Roll', price: 'Rs 300' },
-    { name: 'Malai Boti Paratha Roll', price: 'Rs 300' },
-    { name: '2 Bread + Chicken Sauce + Drink', price: 'Rs 480' },
-    { name: 'Kebab Shawarma', price: 'Rs 300' },
-    { name: 'Kebab Paratha Roll', price: 'Rs 300' },
-  ],
-  Starters: [
-    { name: '1 Spin Roll + 6 Wings + 300ml Drink', price: 'Rs 900' },
-    { name: 'Hot Wings (10 pcs)', price: 'Rs 550' },
-    { name: 'Oven Baked Wings (10 pcs)', price: 'Rs 480' },
-    { name: 'Nuggets (10 pcs)', price: 'Rs 450' },
-  ],
+  // Fries: [
+  //   { name: 'French Fries', price: '250 / 350' },
+  //   { name: 'Mayo Garlic Fries', price: '300 / 400' },
+  //   { name: 'Masala Fries', price: '250 / 350' },
+  //   { name: 'Loaded Fries', price: '350 / 550' },
+  //   { name: 'Cheese Fries', price: '350 / 450' },
+  // ],
+  // 'Rolls & Shawarma': [
+  //   { name: 'Chicken Shawarma', price: 'Rs 190' },
+  //   { name: 'Chicken Paratha Roll', price: 'Rs 250' },
+  //   { name: 'Zinger Shawarma', price: 'Rs 290' },
+  //   { name: 'Zinger Paratha Roll', price: 'Rs 300' },
+  //   { name: 'Malai Boti Shawarma', price: 'Rs 250' },
+  //   { name: 'Pizza Paratha Roll', price: 'Rs 300' },
+  //   { name: 'Malai Boti Paratha Roll', price: 'Rs 300' },
+  //   { name: '2 Bread + Chicken Sauce + Drink', price: 'Rs 480' },
+  //   { name: 'Kebab Shawarma', price: 'Rs 300' },
+  //   { name: 'Kebab Paratha Roll', price: 'Rs 300' },
+  // ],
+  // Starters: [
+  //   { name: '1 Spin Roll + 6 Wings + 300ml Drink', price: 'Rs 900' },
+  //   { name: 'Hot Wings (10 pcs)', price: 'Rs 550' },
+  //   { name: 'Oven Baked Wings (10 pcs)', price: 'Rs 480' },
+  //   { name: 'Nuggets (10 pcs)', price: 'Rs 450' },
+  // ],
   'Cheese Sticks': [
-    { name: 'Small', price: 'Rs 450' },
-    { name: 'Medium', price: 'Rs 750' },
-    { name: 'Large', price: 'Rs 980' },
+    {
+      name: 'Small',
+      price: 'Rs 450',
+      image: '/assets/images/cheesesticks.png',
+    },
+    // { name: 'Medium', price: 'Rs 750' },
+    // { name: 'Large', price: 'Rs 980' },
   ],
   Sandwiches: [
-    { name: 'Club Sandwich', price: 'Rs 350' },
-    { name: 'Mexican Sandwich', price: 'Rs 550' },
-    { name: 'Chicken Wrap', price: 'Rs 450' },
-    { name: 'Special Sandwich', price: 'Rs 350' },
-    { name: 'Spin Ring Roll', price: 'Rs 480' },
-    { name: 'Dual Doner', price: 'Rs 550' },
+    // { name: 'Club Sandwich', price: 'Rs 350' },
+    {
+      name: 'Mexican Sandwich',
+      price: 'Rs 550',
+      image: '/assets/images/msand.png',
+    },
+    // { name: 'Chicken Wrap', price: 'Rs 450' },
+    // { name: 'Special Sandwich', price: 'Rs 350' },
+    // { name: 'Spin Ring Roll', price: 'Rs 480' },
+    { name: 'Dual Doner', price: 'Rs 550', image: '/assets/images/2doner.png' },
   ],
   Pastas: [
-    { name: 'Special Pasta', price: '350 / 530' },
-    { name: 'Kebabish Pasta', price: '350 / 580' },
+    {
+      name: 'Special Pasta',
+      price: '350 / 530',
+      image: '/assets/images/specialpasta.png',
+    },
+    {
+      name: 'Kebabish Pasta',
+      price: '350 / 580',
+      image: '/assets/images/specialpasta.png',
+    },
   ],
-  Desserts: [{ name: 'Brownie', price: 'Rs 280' }],
+  // Desserts: [{ name: 'Brownie', price: 'Rs 280' }],
 };
 
+/*
 const categoryImages: Record<string, string> = {
   Burgers:
     'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=240&fit=crop&auto=format',
@@ -245,7 +325,7 @@ const categoryImages: Record<string, string> = {
     'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=240&fit=crop&auto=format',
   Desserts:
     'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=240&fit=crop&auto=format',
-};
+};*/
 
 const bestSellers = [
   {
@@ -1086,159 +1166,229 @@ export default function App() {
       </section>
 
       {/* ── DEALS ── */}
-      <section id="deals">
+      {/* ── DEALS ── */}
+      <section id="deals" style={{ padding: '55px 0 35px' }}>
         <div style={wrap}>
-          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <div style={{ textAlign: 'center', marginBottom: 32 }}>
             <div style={sectionLabel}>Special Offers</div>
-            <h2 style={sectionTitle}>
+            <h2
+              style={{
+                ...sectionTitle,
+                fontSize: 'clamp(36px, 4vw, 58px)',
+              }}
+            >
               Featured <span style={{ color: '#ff2b3d' }}>Deals</span>
             </h2>
           </div>
 
           <div style={{ position: 'relative' }}>
-            <div style={{ overflow: 'hidden', borderRadius: 28 }}>
+            <div
+              style={{
+                overflow: 'hidden',
+                borderRadius: 28,
+                background:
+                  'linear-gradient(135deg, rgba(255,43,61,0.08), #111 38%, #090909)',
+                border: '1px solid rgba(255,255,255,0.08)',
+                boxShadow: '0 24px 70px rgba(0,0,0,0.45)',
+              }}
+            >
               <div
                 style={{
                   display: 'flex',
-                  transition: 'transform 0.65s cubic-bezier(0.22,1,0.36,1)',
+                  transition: 'transform 0.6s cubic-bezier(0.22,1,0.36,1)',
                   transform: `translateX(-${currentDeal * 100}%)`,
                 }}
               >
                 {deals.map((deal, i) => (
                   <div key={i} style={{ minWidth: '100%' }}>
                     <div
+                      className="grid grid-cols-1 lg:grid-cols-[300px_1fr_230px]"
                       style={{
-                        background: '#121212',
-                        border: '1px solid rgba(255,255,255,0.06)',
-                        borderRadius: 28,
-                        overflow: 'hidden',
+                        minHeight: 270,
                       }}
                     >
-                      <div className="flex flex-col lg:flex-row">
-                        {/* Red panel */}
+                      {/* LEFT EMPTY IMAGE SPACE */}
+                      <div
+                        style={{
+                          position: 'relative',
+                          minHeight: 270,
+                          overflow: 'hidden',
+                          background:
+                            'linear-gradient(135deg, rgba(255,43,61,0.18), rgba(20,20,20,0.95))',
+                          borderRight: '1px solid rgba(255,255,255,0.07)',
+                        }}
+                      >
+                        {/* 
+                    YAHAN APNI IMAGE ADD KARNA:
+                    
+                    <img
+                      src="/your-deal-image.jpg"
+                      alt={deal.name}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                      }}
+                    />
+                  */}
+
                         <div
                           style={{
+                            position: 'absolute',
+                            inset: 0,
                             background:
-                              'linear-gradient(135deg, #ff2b3d 0%, #80000e 100%)',
-                            padding: '40px 44px',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'center',
-                            flexShrink: 0,
+                              'radial-gradient(circle at center, rgba(255,43,61,0.18), transparent 60%)',
                           }}
-                          className="lg:w-72"
+                        />
+
+                        <div
+                          style={{
+                            position: 'absolute',
+                            left: 22,
+                            bottom: 20,
+                            width: 42,
+                            height: 42,
+                            borderRadius: '50%',
+                            background: 'rgba(255,43,61,0.95)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: 22,
+                            boxShadow: '0 10px 30px rgba(255,43,61,0.35)',
+                          }}
                         >
-                          <div
-                            style={{
-                              fontSize: 48,
-                              lineHeight: 1,
-                              marginBottom: 10,
-                            }}
-                          >
-                            {deal.tag}
-                          </div>
-                          <h3
-                            style={{
-                              fontFamily: "'Bebas Neue', sans-serif",
-                              fontSize: 44,
-                              margin: 0,
-                              lineHeight: 1,
-                              color: '#fff',
-                              fontWeight: 400,
-                            }}
-                          >
-                            {deal.name}
-                          </h3>
-                          <div
-                            style={{
-                              marginTop: 18,
-                              background: 'rgba(255,255,255,0.18)',
-                              borderRadius: 999,
-                              padding: '9px 20px',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: 8,
-                              alignSelf: 'flex-start',
-                            }}
-                          >
-                            <span
-                              style={{
-                                fontSize: 11,
-                                letterSpacing: 2,
-                                color: 'rgba(255,255,255,0.85)',
-                                fontWeight: 700,
-                              }}
-                            >
-                              ONLY
-                            </span>
-                            <span
-                              style={{
-                                fontFamily: "'Bebas Neue', sans-serif",
-                                fontSize: 30,
-                                color: '#fff',
-                                lineHeight: 1,
-                              }}
-                            >
-                              {deal.price}
-                            </span>
-                          </div>
+                          {deal.tag}
+                        </div>
+                      </div>
+
+                      {/* CENTER CONTENT */}
+                      <div
+                        style={{
+                          padding: '30px 36px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <h3
+                          style={{
+                            fontSize: 'clamp(28px, 3vw, 42px)',
+                            lineHeight: 1,
+                            margin: '0 0 18px 0',
+                            color: '#fff',
+                            fontWeight: 800,
+                            letterSpacing: '-1px',
+                          }}
+                        >
+                          {deal.name}
+                        </h3>
+
+                        <div
+                          style={{
+                            color: '#ffb703',
+                            fontSize: 10,
+                            letterSpacing: 3,
+                            fontWeight: 800,
+                            marginBottom: 14,
+                            textTransform: 'uppercase',
+                          }}
+                        >
+                          Included Items
                         </div>
 
-                        {/* Items */}
                         <div
                           style={{
-                            padding: '40px 44px',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'center',
-                            gap: 12,
-                            flex: 1,
+                            display: 'grid',
+                            gridTemplateColumns:
+                              'repeat(auto-fit, minmax(175px, 1fr))',
+                            gap: 10,
                           }}
                         >
-                          <div
-                            style={{
-                              color: '#ffb703',
-                              fontSize: 11,
-                              letterSpacing: 3,
-                              fontWeight: 700,
-                              marginBottom: 4,
-                            }}
-                          >
-                            WHAT YOU GET
-                          </div>
                           {deal.items.map((item, j) => (
                             <div
                               key={j}
                               style={{
                                 display: 'flex',
                                 alignItems: 'center',
-                                gap: 12,
+                                gap: 10,
+                                padding: '11px 13px',
+                                borderRadius: 14,
+                                background: 'rgba(255,255,255,0.035)',
+                                border: '1px solid rgba(255,255,255,0.06)',
                               }}
                             >
                               <CheckCircle2
-                                size={17}
+                                size={15}
                                 style={{ color: '#ff2b3d', flexShrink: 0 }}
                               />
-                              <span style={{ fontSize: 16, fontWeight: 500 }}>
+                              <span
+                                style={{
+                                  fontSize: 14,
+                                  fontWeight: 650,
+                                  color: 'rgba(255,255,255,0.88)',
+                                }}
+                              >
                                 {item}
                               </span>
                             </div>
                           ))}
-                          <a
-                            href={WHATSAPP}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="bb-btn"
-                            style={{
-                              ...btnRed,
-                              marginTop: 12,
-                              alignSelf: 'flex-start',
-                              textDecoration: 'none',
-                            }}
-                          >
-                            Order This Deal
-                          </a>
                         </div>
+                      </div>
+
+                      {/* RIGHT PRICE PANEL */}
+                      <div
+                        style={{
+                          padding: '28px 26px',
+                          borderLeft: '1px solid rgba(255,255,255,0.07)',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          textAlign: 'center',
+                          background:
+                            'radial-gradient(circle at center, rgba(255,183,3,0.08), transparent 60%)',
+                        }}
+                      >
+                        <div
+                          style={{
+                            fontSize: 10,
+                            letterSpacing: 3,
+                            fontWeight: 800,
+                            color: 'rgba(255,255,255,0.45)',
+                            marginBottom: 8,
+                          }}
+                        >
+                          ONLY
+                        </div>
+
+                        <div
+                          style={{
+                            fontFamily: "'Bebas Neue', sans-serif",
+                            fontSize: 46,
+                            lineHeight: 1,
+                            color: '#ffb703',
+                            marginBottom: 18,
+                          }}
+                        >
+                          {deal.price}
+                        </div>
+
+                        <a
+                          href={WHATSAPP}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bb-btn"
+                          style={{
+                            ...btnRed,
+                            textDecoration: 'none',
+                            padding: '12px 22px',
+                            fontSize: 13,
+                            width: '100%',
+                          }}
+                        >
+                          Order Deal
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -1246,59 +1396,61 @@ export default function App() {
               </div>
             </div>
 
+            {/* SIDE ARROWS ONLY */}
             <button
               onClick={prev}
-              className="hidden lg:flex"
               style={{
                 position: 'absolute',
-                left: -22,
+                left: -18,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                width: 46,
-                height: 46,
+                width: 42,
+                height: 42,
                 borderRadius: '50%',
-                background: 'rgba(18,18,18,0.95)',
-                border: '1px solid rgba(255,255,255,0.12)',
+                background: 'rgba(18,18,18,0.96)',
+                border: '1px solid rgba(255,255,255,0.14)',
                 color: '#fff',
                 cursor: 'pointer',
+                display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                zIndex: 2,
+                zIndex: 3,
               }}
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={18} />
             </button>
+
             <button
               onClick={next}
-              className="hidden lg:flex"
               style={{
                 position: 'absolute',
-                right: -22,
+                right: -18,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                width: 46,
-                height: 46,
+                width: 42,
+                height: 42,
                 borderRadius: '50%',
-                background: 'rgba(18,18,18,0.95)',
-                border: '1px solid rgba(255,255,255,0.12)',
+                background: 'rgba(18,18,18,0.96)',
+                border: '1px solid rgba(255,255,255,0.14)',
                 color: '#fff',
                 cursor: 'pointer',
+                display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                zIndex: 2,
+                zIndex: 3,
               }}
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={18} />
             </button>
           </div>
 
-          {/* Dots */}
+          {/* DOTS ONLY */}
           <div
             style={{
               display: 'flex',
               justifyContent: 'center',
-              gap: 8,
-              marginTop: 28,
+              gap: 7,
+              marginTop: 18,
             }}
           >
             {deals.map((_, i) => (
@@ -1306,8 +1458,8 @@ export default function App() {
                 key={i}
                 onClick={() => goTo(i)}
                 style={{
-                  width: i === currentDeal ? 28 : 8,
-                  height: 8,
+                  width: i === currentDeal ? 24 : 7,
+                  height: 7,
                   borderRadius: 999,
                   background:
                     i === currentDeal ? '#ff2b3d' : 'rgba(255,255,255,0.18)',
@@ -1319,55 +1471,8 @@ export default function App() {
               />
             ))}
           </div>
-
-          {/* Mobile arrows */}
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              gap: 12,
-              marginTop: 16,
-            }}
-            className="lg:hidden"
-          >
-            <button
-              onClick={prev}
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: '50%',
-                background: 'rgba(18,18,18,0.95)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                color: '#fff',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              onClick={next}
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: '50%',
-                background: 'rgba(18,18,18,0.95)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                color: '#fff',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
         </div>
       </section>
-
       {/* ── MENU ── */}
       <section id="menu" style={{ padding: '60px 0' }}>
         <div style={wrap}>
@@ -1435,7 +1540,7 @@ export default function App() {
                     }}
                   >
                     <img
-                      src={categoryImages[activeCategory]}
+                      src={item.image}
                       alt={item.name}
                       style={{
                         width: '100%',
