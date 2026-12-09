@@ -14,9 +14,14 @@ import {
   X,
   ShoppingBag,
   CheckCircle2,
+  ArrowRight,
+  User,
+  CreditCard,
+  FileText,
+  Navigation,
 } from 'lucide-react';
-import Logo from '../../public/assets/images/logo.png';
-import deliveryVideo from '../../public/assets/videos/deliveryvideo.mp4';
+import Logo from '/assets/images/logo.png';
+import deliveryVideo from '/assets/videos/deliveryvideo.mp4';
 import {
   FaFacebookF,
   FaInstagram,
@@ -44,6 +49,18 @@ interface CartItem {
   price: number;
   qty: number;
 }
+
+interface DeliveryDetails {
+  name: string;
+  phone: string;
+  area: string;
+  address: string;
+  landmark: string;
+  paymentMethod: 'Cash on Delivery' | 'Online Transfer';
+  notes: string;
+}
+
+type CheckoutStep = 'cart' | 'details' | 'confirmed';
 
 // ─────────────────────────────────────────────
 // PRICE PARSING HELPERS
@@ -149,7 +166,7 @@ const deals = [
 
 const menuData: Record<
   string,
-  { name: string; price: string; image: string }[]
+  { name: string; price: string; image?: string }[]
 > = {
   Burgers: [
     {
@@ -204,21 +221,21 @@ const menuData: Record<
       price: '370 / 730 / 1050 / 1399',
       image: '/assets/images/fajita.png',
     },
-    // { name: 'Hot & Spicy', price: '370 / 730 / 1050 / 1399' },
-    // { name: 'The Euro', price: '370 / 730 / 1050 / 1399' },
-    // { name: 'Chicken Tandoori', price: '370 / 730 / 1050 / 1399' },
-    // { name: 'Cheese Lovers', price: '350 / 700 / 1000 / 1300' },
-    // { name: 'Vegetarian', price: '350 / 700 / 1000 / 1250' },
+    { name: 'Hot & Spicy', price: '370 / 730 / 1050 / 1399' },
+    { name: 'The Euro', price: '370 / 730 / 1050 / 1399' },
+    { name: 'Chicken Tandoori', price: '370 / 730 / 1050 / 1399' },
+    { name: 'Cheese Lovers', price: '350 / 700 / 1000 / 1300' },
+    { name: 'Vegetarian', price: '350 / 700 / 1000 / 1250' },
   ],
   'Special Pizzas': [
-    // { name: 'Big Bite Special', price: '430 / 780 / 1150 / 1499' },
+    { name: 'Big Bite Special', price: '430 / 780 / 1150 / 1499' },
     {
       name: 'Chicken Supreme',
       price: '430 / 780 / 1150 / 1499',
       image: '/assets/images/supreme.png',
     },
-    // { name: 'Malai Boti', price: '450 / 850 / 1250 / 1650'},
-    // { name: 'Bihari Kebab', price: '480 / 850 / 1300 / 1700' },
+    { name: 'Malai Boti', price: '450 / 850 / 1250 / 1650' },
+    { name: 'Bihari Kebab', price: '480 / 850 / 1300 / 1700' },
     {
       name: 'Royal Crust',
       price: '500 / 999 / 1400 / 1699',
@@ -234,58 +251,66 @@ const menuData: Record<
       price: '999 / 1400 / 1750',
       image: '/assets/images/cheesestuff.png',
     },
-    // { name: 'New York Stuffed Crust', price: '999 / 1400 / 1750' },
+    { name: 'New York Stuffed Crust', price: '999 / 1400 / 1750' },
     {
       name: 'Lava Pizza',
       price: '1250 / 1550 / 1950',
       image: '/assets/images/lava.png',
     },
-    // { name: 'Square Pizza', price: '1000 / 1300' },
+    {
+      name: 'Square Pizza',
+      price: '1000 / 1300',
+      image: '/assets/images/square.png',
+    },
   ],
-  // Fries: [
-  //   { name: 'French Fries', price: '250 / 350' },
-  //   { name: 'Mayo Garlic Fries', price: '300 / 400' },
-  //   { name: 'Masala Fries', price: '250 / 350' },
-  //   { name: 'Loaded Fries', price: '350 / 550' },
-  //   { name: 'Cheese Fries', price: '350 / 450' },
-  // ],
-  // 'Rolls & Shawarma': [
-  //   { name: 'Chicken Shawarma', price: 'Rs 190' },
-  //   { name: 'Chicken Paratha Roll', price: 'Rs 250' },
-  //   { name: 'Zinger Shawarma', price: 'Rs 290' },
-  //   { name: 'Zinger Paratha Roll', price: 'Rs 300' },
-  //   { name: 'Malai Boti Shawarma', price: 'Rs 250' },
-  //   { name: 'Pizza Paratha Roll', price: 'Rs 300' },
-  //   { name: 'Malai Boti Paratha Roll', price: 'Rs 300' },
-  //   { name: '2 Bread + Chicken Sauce + Drink', price: 'Rs 480' },
-  //   { name: 'Kebab Shawarma', price: 'Rs 300' },
-  //   { name: 'Kebab Paratha Roll', price: 'Rs 300' },
-  // ],
-  // Starters: [
-  //   { name: '1 Spin Roll + 6 Wings + 300ml Drink', price: 'Rs 900' },
-  //   { name: 'Hot Wings (10 pcs)', price: 'Rs 550' },
-  //   { name: 'Oven Baked Wings (10 pcs)', price: 'Rs 480' },
-  //   { name: 'Nuggets (10 pcs)', price: 'Rs 450' },
-  // ],
+  Fries: [
+    { name: 'French Fries', price: '250 / 350' },
+    { name: 'Mayo Garlic Fries', price: '300 / 400' },
+    { name: 'Masala Fries', price: '250 / 350' },
+    { name: 'Loaded Fries', price: '350 / 550' },
+    { name: 'Cheese Fries', price: '350 / 450' },
+  ],
+  'Rolls & Shawarma': [
+    { name: 'Chicken Shawarma', price: 'Rs 190' },
+    { name: 'Chicken Paratha Roll', price: 'Rs 250' },
+    { name: 'Zinger Shawarma', price: 'Rs 290' },
+    { name: 'Zinger Paratha Roll', price: 'Rs 300' },
+    { name: 'Malai Boti Shawarma', price: 'Rs 250' },
+    { name: 'Pizza Paratha Roll', price: 'Rs 300' },
+    { name: 'Malai Boti Paratha Roll', price: 'Rs 300' },
+    { name: '2 Bread + Chicken Sauce + Drink', price: 'Rs 480' },
+    { name: 'Kebab Shawarma', price: 'Rs 300' },
+    { name: 'Kebab Paratha Roll', price: 'Rs 300' },
+  ],
+  Starters: [
+    { name: '1 Spin Roll + 6 Wings + 300ml Drink', price: 'Rs 900' },
+    { name: 'Hot Wings (10 pcs)', price: 'Rs 550' },
+    {
+      name: 'Oven Baked Wings (10 pcs)',
+      price: 'Rs 480',
+      image: '/assets/images/oven baked wings.png',
+    },
+    { name: 'Nuggets (10 pcs)', price: 'Rs 450' },
+  ],
   'Cheese Sticks': [
     {
       name: 'Small',
       price: 'Rs 450',
       image: '/assets/images/cheesesticks.png',
     },
-    // { name: 'Medium', price: 'Rs 750' },
-    // { name: 'Large', price: 'Rs 980' },
+    { name: 'Medium', price: 'Rs 750' },
+    { name: 'Large', price: 'Rs 980' },
   ],
   Sandwiches: [
-    // { name: 'Club Sandwich', price: 'Rs 350' },
+    { name: 'Club Sandwich', price: 'Rs 350' },
     {
       name: 'Mexican Sandwich',
       price: 'Rs 550',
       image: '/assets/images/msand.png',
     },
-    // { name: 'Chicken Wrap', price: 'Rs 450' },
-    // { name: 'Special Sandwich', price: 'Rs 350' },
-    // { name: 'Spin Ring Roll', price: 'Rs 480' },
+    { name: 'Chicken Wrap', price: 'Rs 450' },
+    { name: 'Special Sandwich', price: 'Rs 350' },
+    { name: 'Spin Ring Roll', price: 'Rs 480' },
     { name: 'Dual Doner', price: 'Rs 550', image: '/assets/images/2doner.png' },
   ],
   Pastas: [
@@ -300,7 +325,7 @@ const menuData: Record<
       image: '/assets/images/specialpasta.png',
     },
   ],
-  // Desserts: [{ name: 'Brownie', price: 'Rs 280' }],
+  Desserts: [{ name: 'Brownie', price: 'Rs 280' }],
 };
 
 /*
@@ -404,6 +429,10 @@ const galleryItems = [
     label: 'Pasta',
     img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=700&h=480&fit=crop&auto=format',
   },
+  {
+    label: 'Cakes',
+    img: '/assets/images/cake.jpg',
+  },
 ];
 
 const whyUs: { icon: ReactNode; title: string; desc: string }[] = [
@@ -440,6 +469,19 @@ export default function App() {
   // ─── CART STATE ───
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState<CheckoutStep>('cart');
+  const [deliveryDetails, setDeliveryDetails] = useState<DeliveryDetails>({
+    name: '',
+    phone: '',
+    area: '',
+    address: '',
+    landmark: '',
+    paymentMethod: 'Cash on Delivery',
+    notes: '',
+  });
+  const [deliveryErrors, setDeliveryErrors] = useState<
+    Partial<Record<keyof DeliveryDetails, string>>
+  >({});
   /** Tracks which size is selected per menu card: key = `${category}__${itemName}` */
   const [selectedSizes, setSelectedSizes] = useState<Record<string, string>>(
     {},
@@ -447,6 +489,13 @@ export default function App() {
 
   const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
   const cartTotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+  useEffect(() => {
+    if (cart.length === 0) {
+      setCheckoutStep('cart');
+      setDeliveryErrors({});
+    }
+  }, [cart.length]);
 
   function addToCart(
     category: string,
@@ -495,22 +544,85 @@ export default function App() {
     setCart((prev) => prev.filter((c) => c.id !== id));
   }
 
-  function buildWhatsAppMessage(): string {
+  function updateDeliveryField<K extends keyof DeliveryDetails>(
+    field: K,
+    value: DeliveryDetails[K],
+  ) {
+    setDeliveryDetails((prev) => ({ ...prev, [field]: value }));
+    if (deliveryErrors[field]) {
+      setDeliveryErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  }
+
+  function validateDeliveryDetails(details: DeliveryDetails) {
+    const errors: Partial<Record<keyof DeliveryDetails, string>> = {};
+    if (details.name.trim().length < 2) {
+      errors.name = 'Please enter your full name';
+    }
+    const digits = details.phone.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15) {
+      errors.phone = 'Please enter a valid phone number (e.g. 0300-1234567)';
+    }
+    if (!details.area.trim()) {
+      errors.area = 'Please enter your area or locality';
+    }
+    if (details.address.trim().length < 5) {
+      errors.address = 'Please enter your complete house & street address';
+    }
+    return errors;
+  }
+
+  function buildWhatsAppMessage(details: DeliveryDetails): string {
     if (cart.length === 0) return '';
     let msg = '🍔 *BIG BITE ORDER*\n\n';
+    msg += '*Order Items:*\n';
     cart.forEach((item) => {
       const sizeStr = item.size ? ` (${item.size})` : '';
       msg += `• ${item.name}${sizeStr} x${item.qty} — Rs ${(item.price * item.qty).toLocaleString()}\n`;
     });
-    msg += `\n*Total: Rs ${cartTotal.toLocaleString()}*\n\n`;
-    msg += 'Customer Name:\nCustomer Phone:\n\nPlease confirm my order.';
+    msg += `\n*Total Amount:* Rs ${cartTotal.toLocaleString()}\n`;
+    msg += `*Payment Method:* ${details.paymentMethod}\n\n`;
+    msg += '📍 *DELIVERY DETAILS*\n';
+    msg += `• *Name:* ${details.name.trim()}\n`;
+    msg += `• *Phone:* ${details.phone.trim()}\n`;
+    msg += `• *Area / Locality:* ${details.area.trim()}\n`;
+    msg += `• *Address:* ${details.address.trim()}\n`;
+    if (details.landmark.trim()) {
+      msg += `• *Nearest Landmark:* ${details.landmark.trim()}\n`;
+    }
+    if (details.notes.trim()) {
+      msg += `• *Notes:* ${details.notes.trim()}\n`;
+    }
+    msg += '\nPlease confirm my order. Thank you!';
     return msg;
   }
 
-  function orderOnWhatsApp() {
-    const msg = buildWhatsAppMessage();
+  function openWhatsAppWithOrder() {
+    const msg = buildWhatsAppMessage(deliveryDetails);
+    if (!msg) return;
     const url = `https://wa.me/923137788169?text=${encodeURIComponent(msg)}`;
-    window.open(url, '_blank');
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function handleDeliverySubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const errors = validateDeliveryDetails(deliveryDetails);
+    if (Object.keys(errors).length > 0) {
+      setDeliveryErrors(errors);
+      return;
+    }
+    setDeliveryErrors({});
+    openWhatsAppWithOrder();
+    setCheckoutStep('confirmed');
+  }
+
+  function closeCartDrawer() {
+    setCartOpen(false);
+    setCheckoutStep('cart');
   }
 
   useEffect(() => {
@@ -735,6 +847,33 @@ export default function App() {
   *::-webkit-scrollbar-thumb {
     background: rgba(255,43,61,0.3);
     border-radius: 2px;
+  }
+
+  .bb-input {
+    width: 100%;
+    background: #141414;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .bb-input::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .bb-input:focus {
+    border-color: rgba(255,43,61,0.7);
+    box-shadow: 0 0 0 3px rgba(255,43,61,0.12);
+  }
+
+  .bb-input-error {
+    border-color: #ff2b3d !important;
   }
 `}</style>
 
@@ -1202,87 +1341,57 @@ export default function App() {
                 {deals.map((deal, i) => (
                   <div key={i} style={{ minWidth: '100%' }}>
                     <div
-                      className="grid grid-cols-1 lg:grid-cols-[300px_1fr_230px]"
+                      className="grid grid-cols-1 lg:grid-cols-[1fr_240px]"
                       style={{
-                        minHeight: 270,
+                        minHeight: 240,
                       }}
                     >
-                      {/* LEFT EMPTY IMAGE SPACE */}
+                      {/* DEAL CONTENT */}
                       <div
                         style={{
-                          position: 'relative',
-                          minHeight: 270,
-                          overflow: 'hidden',
-                          background:
-                            'linear-gradient(135deg, rgba(255,43,61,0.18), rgba(20,20,20,0.95))',
-                          borderRight: '1px solid rgba(255,255,255,0.07)',
-                        }}
-                      >
-                        {/* 
-                    YAHAN APNI IMAGE ADD KARNA:
-                    
-                    <img
-                      src="/your-deal-image.jpg"
-                      alt={deal.name}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        display: 'block',
-                      }}
-                    />
-                  */}
-
-                        <div
-                          style={{
-                            position: 'absolute',
-                            inset: 0,
-                            background:
-                              'radial-gradient(circle at center, rgba(255,43,61,0.18), transparent 60%)',
-                          }}
-                        />
-
-                        <div
-                          style={{
-                            position: 'absolute',
-                            left: 22,
-                            bottom: 20,
-                            width: 42,
-                            height: 42,
-                            borderRadius: '50%',
-                            background: 'rgba(255,43,61,0.95)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: 22,
-                            boxShadow: '0 10px 30px rgba(255,43,61,0.35)',
-                          }}
-                        >
-                          {deal.tag}
-                        </div>
-                      </div>
-
-                      {/* CENTER CONTENT */}
-                      <div
-                        style={{
-                          padding: '30px 36px',
+                          padding: '32px 36px',
                           display: 'flex',
                           flexDirection: 'column',
                           justifyContent: 'center',
                         }}
                       >
-                        <h3
+                        <div
                           style={{
-                            fontSize: 'clamp(28px, 3vw, 42px)',
-                            lineHeight: 1,
-                            margin: '0 0 18px 0',
-                            color: '#fff',
-                            fontWeight: 800,
-                            letterSpacing: '-1px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 12,
+                            marginBottom: 18,
                           }}
                         >
-                          {deal.name}
-                        </h3>
+                          <span
+                            style={{
+                              width: 40,
+                              height: 40,
+                              borderRadius: '50%',
+                              background: 'rgba(255,43,61,0.16)',
+                              border: '1px solid rgba(255,43,61,0.3)',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              fontSize: 20,
+                              flexShrink: 0,
+                            }}
+                          >
+                            {deal.tag}
+                          </span>
+                          <h3
+                            style={{
+                              fontSize: 'clamp(28px, 3vw, 42px)',
+                              lineHeight: 1,
+                              margin: 0,
+                              color: '#fff',
+                              fontWeight: 800,
+                              letterSpacing: '-1px',
+                            }}
+                          >
+                            {deal.name}
+                          </h3>
+                        </div>
 
                         <div
                           style={{
@@ -1524,34 +1633,51 @@ export default function App() {
           </div>
 
           {/* Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-start">
             {menuData[activeCategory].map((item, i) => {
               const sizeOpts = getSizeOptions(activeCategory, item.price);
               const cardKey = `${activeCategory}__${item.name}`;
               const chosenSize = selectedSizes[cardKey] ?? '';
 
               return (
-                <div key={i} className="bb-card" style={card}>
+                <div
+                  key={i}
+                  className="bb-card"
+                  style={{
+                    ...card,
+                    display: 'flex',
+                    flexDirection: 'column',
+                  }}
+                >
+                  {item.image && (
+                    <div
+                      style={{
+                        height: 200,
+                        overflow: 'hidden',
+                        background: '#1a1a1a',
+                      }}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          display: 'block',
+                        }}
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
                   <div
                     style={{
-                      height: 200,
-                      overflow: 'hidden',
-                      background: '#1a1a1a',
+                      padding: '20px 22px',
+                      flex: 1,
+                      display: 'flex',
+                      flexDirection: 'column',
                     }}
                   >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        display: 'block',
-                      }}
-                      loading="lazy"
-                    />
-                  </div>
-                  <div style={{ padding: '20px 22px' }}>
                     <div
                       style={{
                         color: '#ffb703',
@@ -1647,6 +1773,7 @@ export default function App() {
                         padding: '11px 16px',
                         gap: 6,
                         border: 'none',
+                        marginTop: 'auto',
                       }}
                     >
                       <ShoppingBag size={14} /> Add to Cart
@@ -2274,7 +2401,14 @@ export default function App() {
 
               {/* Bottom Row */}
               {galleryItems.slice(3).map((item, i) => (
-                <div key={i + 3} className="bb-gal" style={{ height: 280 }}>
+                <div
+                  key={i + 3}
+                  className="bb-gal"
+                  style={{
+                    height: 280,
+                    gridColumn: i === 3 ? 'span 2' : undefined,
+                  }}
+                >
                   <img src={item.img} alt={item.label} />
                   <div className="bb-gal-lbl">
                     <span
@@ -2309,9 +2443,9 @@ export default function App() {
               ))}
             </div>
 
-            {/* 3 Images */}
-            <div className="grid grid-cols-3 gap-4">
-              {galleryItems.slice(3, 6).map((item, i) => (
+            {/* Remaining Images */}
+            <div className="grid grid-cols-2 gap-4">
+              {galleryItems.slice(3).map((item, i) => (
                 <div key={i} className="bb-gal" style={{ height: 180 }}>
                   <img src={item.img} alt={item.label} />
                 </div>
@@ -2777,7 +2911,7 @@ export default function App() {
         <>
           {/* Backdrop */}
           <div
-            onClick={() => setCartOpen(false)}
+            onClick={closeCartDrawer}
             style={{
               position: 'fixed',
               inset: 0,
@@ -2816,7 +2950,36 @@ export default function App() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <ShoppingBag size={20} style={{ color: '#ff2b3d' }} />
+                {checkoutStep === 'details' && (
+                  <button
+                    type="button"
+                    aria-label="Back to cart"
+                    onClick={() => setCheckoutStep('cart')}
+                    style={{
+                      background: 'rgba(255,255,255,0.06)',
+                      border: '1px solid rgba(255,255,255,0.1)',
+                      color: '#fff',
+                      borderRadius: '50%',
+                      width: 34,
+                      height: 34,
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                )}
+                {checkoutStep === 'cart' && (
+                  <ShoppingBag size={20} style={{ color: '#ff2b3d' }} />
+                )}
+                {checkoutStep === 'details' && (
+                  <MapPin size={20} style={{ color: '#ffb703' }} />
+                )}
+                {checkoutStep === 'confirmed' && (
+                  <CheckCircle2 size={20} style={{ color: '#25D366' }} />
+                )}
                 <span
                   style={{
                     fontFamily: "'Bebas Neue', sans-serif",
@@ -2824,9 +2987,13 @@ export default function App() {
                     letterSpacing: 1,
                   }}
                 >
-                  YOUR CART
+                  {checkoutStep === 'cart'
+                    ? 'YOUR CART'
+                    : checkoutStep === 'details'
+                      ? 'DELIVERY DETAILS'
+                      : 'ORDER READY'}
                 </span>
-                {cartCount > 0 && (
+                {checkoutStep === 'cart' && cartCount > 0 && (
                   <span
                     style={{
                       background: '#ff2b3d',
@@ -2837,12 +3004,14 @@ export default function App() {
                       fontWeight: 700,
                     }}
                   >
-                    {cartCount} items
+                    {cartCount} {cartCount === 1 ? 'item' : 'items'}
                   </span>
                 )}
               </div>
               <button
-                onClick={() => setCartOpen(false)}
+                type="button"
+                aria-label="Close cart"
+                onClick={closeCartDrawer}
                 style={{
                   background: 'rgba(255,255,255,0.06)',
                   border: '1px solid rgba(255,255,255,0.1)',
@@ -2860,7 +3029,7 @@ export default function App() {
               </button>
             </div>
 
-            {/* Cart Items */}
+            {/* Body */}
             <div style={{ flex: 1, padding: '16px 24px', overflowY: 'auto' }}>
               {cart.length === 0 ? (
                 <div
@@ -2883,7 +3052,7 @@ export default function App() {
                     Add items from the menu above
                   </p>
                 </div>
-              ) : (
+              ) : checkoutStep === 'cart' ? (
                 <div
                   style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
                 >
@@ -2940,6 +3109,8 @@ export default function App() {
                           </div>
                         </div>
                         <button
+                          type="button"
+                          aria-label={`Remove ${item.name}`}
                           onClick={() => removeItem(item.id)}
                           style={{
                             background: 'rgba(255,43,61,0.1)',
@@ -2980,6 +3151,8 @@ export default function App() {
                           }}
                         >
                           <button
+                            type="button"
+                            aria-label="Decrease quantity"
                             onClick={() => changeQty(item.id, -1)}
                             style={{
                               background: 'none',
@@ -3007,6 +3180,8 @@ export default function App() {
                             {item.qty}
                           </span>
                           <button
+                            type="button"
+                            aria-label="Increase quantity"
                             onClick={() => changeQty(item.id, 1)}
                             style={{
                               background: 'none',
@@ -3049,10 +3224,477 @@ export default function App() {
                     </div>
                   ))}
                 </div>
+              ) : checkoutStep === 'details' ? (
+                <form
+                  id="bb-delivery-form"
+                  onSubmit={handleDeliverySubmit}
+                  noValidate
+                  style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
+                >
+                  {/* Order summary banner */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '12px 14px',
+                      borderRadius: 12,
+                      background: 'rgba(255,183,3,0.08)',
+                      border: '1px solid rgba(255,183,3,0.2)',
+                      fontSize: 13,
+                    }}
+                  >
+                    <span style={{ color: 'rgba(255,255,255,0.8)' }}>
+                      {cartCount} {cartCount === 1 ? 'item' : 'items'} •{' '}
+                      <strong style={{ color: '#ffb703' }}>
+                        Rs {cartTotal.toLocaleString()}
+                      </strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutStep('cart')}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: '#ffb703',
+                        fontSize: 12,
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        padding: 0,
+                        textDecoration: 'underline',
+                      }}
+                    >
+                      Edit Cart
+                    </button>
+                  </div>
+
+                  {/* Full Name */}
+                  <div>
+                    <label
+                      htmlFor="bb-name"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: 'rgba(255,255,255,0.8)',
+                        marginBottom: 6,
+                      }}
+                    >
+                      <User size={13} style={{ color: '#ffb703' }} />
+                      Full Name <span style={{ color: '#ff2b3d' }}>*</span>
+                    </label>
+                    <input
+                      id="bb-name"
+                      type="text"
+                      value={deliveryDetails.name}
+                      onChange={(e) =>
+                        updateDeliveryField('name', e.target.value)
+                      }
+                      placeholder="e.g. Ali Raza"
+                      className={`bb-input ${deliveryErrors.name ? 'bb-input-error' : ''}`}
+                    />
+                    {deliveryErrors.name && (
+                      <p
+                        style={{
+                          color: '#ff2b3d',
+                          fontSize: 12,
+                          margin: '5px 0 0',
+                        }}
+                      >
+                        {deliveryErrors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Phone Number */}
+                  <div>
+                    <label
+                      htmlFor="bb-phone"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: 'rgba(255,255,255,0.8)',
+                        marginBottom: 6,
+                      }}
+                    >
+                      <Phone size={13} style={{ color: '#ffb703' }} />
+                      Phone Number <span style={{ color: '#ff2b3d' }}>*</span>
+                    </label>
+                    <input
+                      id="bb-phone"
+                      type="tel"
+                      value={deliveryDetails.phone}
+                      onChange={(e) =>
+                        updateDeliveryField('phone', e.target.value)
+                      }
+                      placeholder="e.g. 0300-1234567"
+                      className={`bb-input ${deliveryErrors.phone ? 'bb-input-error' : ''}`}
+                    />
+                    {deliveryErrors.phone && (
+                      <p
+                        style={{
+                          color: '#ff2b3d',
+                          fontSize: 12,
+                          margin: '5px 0 0',
+                        }}
+                      >
+                        {deliveryErrors.phone}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Area / Locality */}
+                  <div>
+                    <label
+                      htmlFor="bb-area"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: 'rgba(255,255,255,0.8)',
+                        marginBottom: 6,
+                      }}
+                    >
+                      <Navigation size={13} style={{ color: '#ffb703' }} />
+                      Area / Locality <span style={{ color: '#ff2b3d' }}>*</span>
+                    </label>
+                    <input
+                      id="bb-area"
+                      type="text"
+                      value={deliveryDetails.area}
+                      onChange={(e) =>
+                        updateDeliveryField('area', e.target.value)
+                      }
+                      placeholder="e.g. Mansoorabad, Madina Town, Peoples Colony"
+                      className={`bb-input ${deliveryErrors.area ? 'bb-input-error' : ''}`}
+                    />
+                    {deliveryErrors.area && (
+                      <p
+                        style={{
+                          color: '#ff2b3d',
+                          fontSize: 12,
+                          margin: '5px 0 0',
+                        }}
+                      >
+                        {deliveryErrors.area}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Complete Address */}
+                  <div>
+                    <label
+                      htmlFor="bb-address"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: 'rgba(255,255,255,0.8)',
+                        marginBottom: 6,
+                      }}
+                    >
+                      <MapPin size={13} style={{ color: '#ffb703' }} />
+                      House / Street Address{' '}
+                      <span style={{ color: '#ff2b3d' }}>*</span>
+                    </label>
+                    <textarea
+                      id="bb-address"
+                      rows={2}
+                      value={deliveryDetails.address}
+                      onChange={(e) =>
+                        updateDeliveryField('address', e.target.value)
+                      }
+                      placeholder="House / Flat #, Street #, Block / Phase"
+                      className={`bb-input ${deliveryErrors.address ? 'bb-input-error' : ''}`}
+                      style={{ resize: 'vertical', minHeight: 68 }}
+                    />
+                    {deliveryErrors.address && (
+                      <p
+                        style={{
+                          color: '#ff2b3d',
+                          fontSize: 12,
+                          margin: '5px 0 0',
+                        }}
+                      >
+                        {deliveryErrors.address}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Nearest Landmark */}
+                  <div>
+                    <label
+                      htmlFor="bb-landmark"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: 'rgba(255,255,255,0.8)',
+                        marginBottom: 6,
+                      }}
+                    >
+                      <MapPin size={13} style={{ color: 'rgba(255,255,255,0.45)' }} />
+                      Nearest Landmark{' '}
+                      <span
+                        style={{
+                          color: 'rgba(255,255,255,0.4)',
+                          fontWeight: 400,
+                        }}
+                      >
+                        (Optional)
+                      </span>
+                    </label>
+                    <input
+                      id="bb-landmark"
+                      type="text"
+                      value={deliveryDetails.landmark}
+                      onChange={(e) =>
+                        updateDeliveryField('landmark', e.target.value)
+                      }
+                      placeholder="e.g. Near Allied Bank / Jamia Masjid"
+                      className="bb-input"
+                    />
+                  </div>
+
+                  {/* Payment Method */}
+                  <div>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: 'rgba(255,255,255,0.8)',
+                        marginBottom: 8,
+                      }}
+                    >
+                      <CreditCard size={13} style={{ color: '#ffb703' }} />
+                      Payment Method
+                    </div>
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: '1fr 1fr',
+                        gap: 10,
+                      }}
+                    >
+                      {(
+                        ['Cash on Delivery', 'Online Transfer'] as const
+                      ).map((method) => {
+                        const active =
+                          deliveryDetails.paymentMethod === method;
+                        return (
+                          <button
+                            key={method}
+                            type="button"
+                            onClick={() =>
+                              updateDeliveryField('paymentMethod', method)
+                            }
+                            style={{
+                              padding: '11px 10px',
+                              borderRadius: 12,
+                              fontSize: 12,
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              fontFamily: 'inherit',
+                              transition: 'all 0.2s ease',
+                              background: active
+                                ? 'rgba(255,43,61,0.16)'
+                                : '#141414',
+                              border: active
+                                ? '1px solid #ff2b3d'
+                                : '1px solid rgba(255,255,255,0.1)',
+                              color: active
+                                ? '#fff'
+                                : 'rgba(255,255,255,0.6)',
+                            }}
+                          >
+                            {method}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Delivery / Order Notes */}
+                  <div>
+                    <label
+                      htmlFor="bb-notes"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: 'rgba(255,255,255,0.8)',
+                        marginBottom: 6,
+                      }}
+                    >
+                      <FileText
+                        size={13}
+                        style={{ color: 'rgba(255,255,255,0.45)' }}
+                      />
+                      Order / Delivery Instructions{' '}
+                      <span
+                        style={{
+                          color: 'rgba(255,255,255,0.4)',
+                          fontWeight: 400,
+                        }}
+                      >
+                        (Optional)
+                      </span>
+                    </label>
+                    <textarea
+                      id="bb-notes"
+                      rows={2}
+                      value={deliveryDetails.notes}
+                      onChange={(e) =>
+                        updateDeliveryField('notes', e.target.value)
+                      }
+                      placeholder="e.g. Call on arrival, extra ketchup, spicy..."
+                      className="bb-input"
+                      style={{ resize: 'vertical', minHeight: 60 }}
+                    />
+                  </div>
+                </form>
+              ) : (
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 16,
+                    paddingTop: 12,
+                  }}
+                >
+                  <div
+                    style={{
+                      textAlign: 'center',
+                      padding: '24px 18px',
+                      borderRadius: 18,
+                      background: 'rgba(37,211,102,0.08)',
+                      border: '1px solid rgba(37,211,102,0.25)',
+                    }}
+                  >
+                    <CheckCircle2
+                      size={42}
+                      style={{
+                        color: '#25D366',
+                        margin: '0 auto 12px',
+                        display: 'block',
+                      }}
+                    />
+                    <div
+                      style={{
+                        fontFamily: "'Bebas Neue', sans-serif",
+                        fontSize: 26,
+                        letterSpacing: 1,
+                        marginBottom: 6,
+                      }}
+                    >
+                      Order Ready on WhatsApp!
+                    </div>
+                    <p
+                      style={{
+                        margin: 0,
+                        fontSize: 13,
+                        color: 'rgba(255,255,255,0.7)',
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      Your cart items and complete delivery details were sent to
+                      WhatsApp. Tap send in WhatsApp to confirm your order.
+                    </p>
+                  </div>
+
+                  {/* Delivery summary card */}
+                  <div
+                    style={{
+                      background: '#121212',
+                      border: '1px solid rgba(255,255,255,0.07)',
+                      borderRadius: 16,
+                      padding: '16px 18px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 8,
+                      fontSize: 13,
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontWeight: 700,
+                        color: '#ffb703',
+                        fontSize: 12,
+                        letterSpacing: 1,
+                        textTransform: 'uppercase',
+                        marginBottom: 2,
+                      }}
+                    >
+                      Delivery Details
+                    </div>
+                    <div>
+                      <span style={{ color: 'rgba(255,255,255,0.5)' }}>
+                        Name:{' '}
+                      </span>
+                      <strong>{deliveryDetails.name.trim()}</strong>
+                    </div>
+                    <div>
+                      <span style={{ color: 'rgba(255,255,255,0.5)' }}>
+                        Phone:{' '}
+                      </span>
+                      <strong>{deliveryDetails.phone.trim()}</strong>
+                    </div>
+                    <div>
+                      <span style={{ color: 'rgba(255,255,255,0.5)' }}>
+                        Area:{' '}
+                      </span>
+                      <strong>{deliveryDetails.area.trim()}</strong>
+                    </div>
+                    <div>
+                      <span style={{ color: 'rgba(255,255,255,0.5)' }}>
+                        Address:{' '}
+                      </span>
+                      <span>{deliveryDetails.address.trim()}</span>
+                    </div>
+                    {deliveryDetails.landmark.trim() && (
+                      <div>
+                        <span style={{ color: 'rgba(255,255,255,0.5)' }}>
+                          Landmark:{' '}
+                        </span>
+                        <span>{deliveryDetails.landmark.trim()}</span>
+                      </div>
+                    )}
+                    <div>
+                      <span style={{ color: 'rgba(255,255,255,0.5)' }}>
+                        Payment:{' '}
+                      </span>
+                      <span>{deliveryDetails.paymentMethod}</span>
+                    </div>
+                    {deliveryDetails.notes.trim() && (
+                      <div>
+                        <span style={{ color: 'rgba(255,255,255,0.5)' }}>
+                          Notes:{' '}
+                        </span>
+                        <span>{deliveryDetails.notes.trim()}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
               )}
             </div>
 
-            {/* Footer with total + WhatsApp button */}
+            {/* Footer */}
             {cart.length > 0 && (
               <div
                 style={{
@@ -3089,42 +3731,159 @@ export default function App() {
                   </span>
                 </div>
 
-                {/* Order on WhatsApp */}
-                <button
-                  className="bb-btn"
-                  onClick={orderOnWhatsApp}
-                  style={{
-                    ...btnRed,
-                    width: '100%',
-                    fontSize: 15,
-                    padding: '16px',
-                    gap: 10,
-                    border: 'none',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <FaWhatsapp style={{ fontSize: 18 }} />
-                  Order on WhatsApp
-                </button>
+                {checkoutStep === 'cart' && (
+                  <>
+                    <button
+                      type="button"
+                      className="bb-btn"
+                      onClick={() => setCheckoutStep('details')}
+                      style={{
+                        ...btnRed,
+                        width: '100%',
+                        fontSize: 15,
+                        padding: '16px',
+                        gap: 10,
+                        border: 'none',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      Proceed to Delivery Details
+                      <ArrowRight size={17} />
+                    </button>
 
-                <button
-                  onClick={() => setCart([])}
-                  style={{
-                    width: '100%',
-                    marginTop: 10,
-                    background: 'none',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    color: 'rgba(255,255,255,0.4)',
-                    borderRadius: 999,
-                    padding: '10px',
-                    cursor: 'pointer',
-                    fontSize: 13,
-                    fontFamily: 'inherit',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  Clear Cart
-                </button>
+                    <button
+                      type="button"
+                      onClick={() => setCart([])}
+                      style={{
+                        width: '100%',
+                        marginTop: 10,
+                        background: 'none',
+                        border: '1px solid rgba(255,255,255,0.08)',
+                        color: 'rgba(255,255,255,0.4)',
+                        borderRadius: 999,
+                        padding: '10px',
+                        cursor: 'pointer',
+                        fontSize: 13,
+                        fontFamily: 'inherit',
+                        transition: 'all 0.2s ease',
+                      }}
+                    >
+                      Clear Cart
+                    </button>
+                  </>
+                )}
+
+                {checkoutStep === 'details' && (
+                  <>
+                    <button
+                      type="submit"
+                      form="bb-delivery-form"
+                      className="bb-btn"
+                      style={{
+                        ...btnRed,
+                        width: '100%',
+                        fontSize: 15,
+                        padding: '16px',
+                        gap: 10,
+                        border: 'none',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <FaWhatsapp style={{ fontSize: 18 }} />
+                      Complete Order on WhatsApp
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutStep('cart')}
+                      style={{
+                        width: '100%',
+                        marginTop: 10,
+                        background: 'none',
+                        border: '1px solid rgba(255,255,255,0.08)',
+                        color: 'rgba(255,255,255,0.6)',
+                        borderRadius: 999,
+                        padding: '10px',
+                        cursor: 'pointer',
+                        fontSize: 13,
+                        fontFamily: 'inherit',
+                        transition: 'all 0.2s ease',
+                      }}
+                    >
+                      Back to Cart
+                    </button>
+                  </>
+                )}
+
+                {checkoutStep === 'confirmed' && (
+                  <>
+                    <button
+                      type="button"
+                      className="bb-btn"
+                      onClick={openWhatsAppWithOrder}
+                      style={{
+                        ...btnRed,
+                        background: 'linear-gradient(135deg, #25D366, #128C7E)',
+                        boxShadow: '0 10px 30px rgba(37,211,102,0.28)',
+                        width: '100%',
+                        fontSize: 15,
+                        padding: '16px',
+                        gap: 10,
+                        border: 'none',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <FaWhatsapp style={{ fontSize: 18 }} />
+                      Open WhatsApp Again
+                    </button>
+
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: '1fr 1fr',
+                        gap: 10,
+                        marginTop: 10,
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setCheckoutStep('details')}
+                        style={{
+                          background: 'none',
+                          border: '1px solid rgba(255,255,255,0.1)',
+                          color: 'rgba(255,255,255,0.75)',
+                          borderRadius: 999,
+                          padding: '10px',
+                          cursor: 'pointer',
+                          fontSize: 13,
+                          fontFamily: 'inherit',
+                        }}
+                      >
+                        Edit Details
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCart([]);
+                          setCheckoutStep('cart');
+                          setCartOpen(false);
+                        }}
+                        style={{
+                          background: 'none',
+                          border: '1px solid rgba(255,255,255,0.1)',
+                          color: 'rgba(255,255,255,0.75)',
+                          borderRadius: 999,
+                          padding: '10px',
+                          cursor: 'pointer',
+                          fontSize: 13,
+                          fontFamily: 'inherit',
+                        }}
+                      >
+                        Clear Cart & Done
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>
