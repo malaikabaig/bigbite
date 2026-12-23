@@ -221,21 +221,53 @@ const menuData: Record<
       price: '370 / 730 / 1050 / 1399',
       image: '/assets/images/fajita.png',
     },
-    { name: 'Hot & Spicy', price: '370 / 730 / 1050 / 1399' },
-    { name: 'The Euro', price: '370 / 730 / 1050 / 1399' },
-    { name: 'Chicken Tandoori', price: '370 / 730 / 1050 / 1399' },
-    { name: 'Cheese Lovers', price: '350 / 700 / 1000 / 1300' },
-    { name: 'Vegetarian', price: '350 / 700 / 1000 / 1250' },
+    {
+      name: 'Hot & Spicy',
+      price: '370 / 730 / 1050 / 1399',
+      image: '/assets/images/hot-spicy.png',
+    },
+    {
+      name: 'The Euro',
+      price: '370 / 730 / 1050 / 1399',
+      image: '/assets/images/the-euro.png',
+    },
+    {
+      name: 'Chicken Tandoori',
+      price: '370 / 730 / 1050 / 1399',
+      image: '/assets/images/chicken-tandoori.png',
+    },
+    {
+      name: 'Cheese Lovers',
+      price: '350 / 700 / 1000 / 1300',
+      image: '/assets/images/cheese-lovers.png',
+    },
+    {
+      name: 'Vegetarian',
+      price: '350 / 700 / 1000 / 1250',
+      image: '/assets/images/vegetarian.png',
+    },
   ],
   'Special Pizzas': [
-    { name: 'Big Bite Special', price: '430 / 780 / 1150 / 1499' },
+    {
+      name: 'Big Bite Special',
+      price: '430 / 780 / 1150 / 1499',
+      image: '/assets/images/big-bite-special.png',
+    },
     {
       name: 'Chicken Supreme',
       price: '430 / 780 / 1150 / 1499',
       image: '/assets/images/supreme.png',
     },
-    { name: 'Malai Boti', price: '450 / 850 / 1250 / 1650' },
-    { name: 'Bihari Kebab', price: '480 / 850 / 1300 / 1700' },
+    {
+      name: 'Malai Boti',
+      price: '450 / 850 / 1250 / 1650',
+      image: '/assets/images/malai-boti.png',
+    },
+    {
+      name: 'Bihari Kebab',
+      price: '480 / 850 / 1300 / 1700',
+      image: '/assets/images/bihari-kebab.png',
+    },
     {
       name: 'Royal Crust',
       price: '500 / 999 / 1400 / 1699',
@@ -251,7 +283,11 @@ const menuData: Record<
       price: '999 / 1400 / 1750',
       image: '/assets/images/cheesestuff.png',
     },
-    { name: 'New York Stuffed Crust', price: '999 / 1400 / 1750' },
+    {
+      name: 'New York Stuffed Crust',
+      price: '999 / 1400 / 1750',
+      image: '/assets/images/ny-stuffed-crust.png',
+    },
     {
       name: 'Lava Pizza',
       price: '1250 / 1550 / 1950',
@@ -264,33 +300,105 @@ const menuData: Record<
     },
   ],
   Fries: [
-    { name: 'French Fries', price: '250 / 350' },
-    { name: 'Mayo Garlic Fries', price: '300 / 400' },
-    { name: 'Masala Fries', price: '250 / 350' },
-    { name: 'Loaded Fries', price: '350 / 550' },
-    { name: 'Cheese Fries', price: '350 / 450' },
+    {
+      name: 'French Fries',
+      price: '250 / 350',
+      image: '/assets/images/french-fries.png',
+    },
+    {
+      name: 'Mayo Garlic Fries',
+      price: '300 / 400',
+      image: '/assets/images/mayo-garlic-fries.png',
+    },
+    {
+      name: 'Masala Fries',
+      price: '250 / 350',
+      image: '/assets/images/masala-fries.png',
+    },
+    {
+      name: 'Loaded Fries',
+      price: '350 / 550',
+      image: '/assets/images/loaded-fries.png',
+    },
+    {
+      name: 'Cheese Fries',
+      price: '350 / 450',
+      image: '/assets/images/cheese-fries.png',
+    },
   ],
   'Rolls & Shawarma': [
-    { name: 'Chicken Shawarma', price: 'Rs 190' },
-    { name: 'Chicken Paratha Roll', price: 'Rs 250' },
-    { name: 'Zinger Shawarma', price: 'Rs 290' },
-    { name: 'Zinger Paratha Roll', price: 'Rs 300' },
-    { name: 'Malai Boti Shawarma', price: 'Rs 250' },
-    { name: 'Pizza Paratha Roll', price: 'Rs 300' },
-    { name: 'Malai Boti Paratha Roll', price: 'Rs 300' },
-    { name: '2 Bread + Chicken Sauce + Drink', price: 'Rs 480' },
-    { name: 'Kebab Shawarma', price: 'Rs 300' },
-    { name: 'Kebab Paratha Roll', price: 'Rs 300' },
+    {
+      name: 'Chicken Shawarma',
+      price: 'Rs 190',
+      image: '/assets/images/chicken-shawarma.png',
+    },
+    {
+      name: 'Chicken Paratha Roll',
+      price: 'Rs 250',
+      image: '/assets/images/chicken-paratha-roll.png',
+    },
+    {
+      name: 'Zinger Shawarma',
+      price: 'Rs 290',
+      image: '/assets/images/zinger-shawarma.png',
+    },
+    {
+      name: 'Zinger Paratha Roll',
+      price: 'Rs 300',
+      image: '/assets/images/zinger-paratha-roll.png',
+    },
+    {
+      name: 'Malai Boti Shawarma',
+      price: 'Rs 250',
+      image: '/assets/images/malai-boti-shawarma.png',
+    },
+    {
+      name: 'Pizza Paratha Roll',
+      price: 'Rs 300',
+      image: '/assets/images/pizza-paratha-roll.png',
+    },
+    {
+      name: 'Malai Boti Paratha Roll',
+      price: 'Rs 300',
+      image: '/assets/images/malai-boti-paratha-roll.png',
+    },
+    {
+      name: '2 Bread + Chicken Sauce + Drink',
+      price: 'Rs 480',
+      image: '/assets/images/2-bread-platter.png',
+    },
+    {
+      name: 'Kebab Shawarma',
+      price: 'Rs 300',
+      image: '/assets/images/kebab-shawarma.png',
+    },
+    {
+      name: 'Kebab Paratha Roll',
+      price: 'Rs 300',
+      image: '/assets/images/kebab-paratha-roll.png',
+    },
   ],
   Starters: [
-    { name: '1 Spin Roll + 6 Wings + 300ml Drink', price: 'Rs 900' },
-    { name: 'Hot Wings (10 pcs)', price: 'Rs 550' },
+    {
+      name: '1 Spin Roll + 6 Wings + 300ml Drink',
+      price: 'Rs 900',
+      image: '/assets/images/spin-roll-wings-deal.png',
+    },
+    {
+      name: 'Hot Wings (10 pcs)',
+      price: 'Rs 550',
+      image: '/assets/images/hot-wings.png',
+    },
     {
       name: 'Oven Baked Wings (10 pcs)',
       price: 'Rs 480',
       image: '/assets/images/oven baked wings.png',
     },
-    { name: 'Nuggets (10 pcs)', price: 'Rs 450' },
+    {
+      name: 'Nuggets (10 pcs)',
+      price: 'Rs 450',
+      image: '/assets/images/nuggets.png',
+    },
   ],
   'Cheese Sticks': [
     {
@@ -298,19 +406,43 @@ const menuData: Record<
       price: 'Rs 450',
       image: '/assets/images/cheesesticks.png',
     },
-    { name: 'Medium', price: 'Rs 750' },
-    { name: 'Large', price: 'Rs 980' },
+    {
+      name: 'Medium',
+      price: 'Rs 750',
+      image: '/assets/images/cheesesticks-medium.png',
+    },
+    {
+      name: 'Large',
+      price: 'Rs 980',
+      image: '/assets/images/cheesesticks-large.png',
+    },
   ],
   Sandwiches: [
-    { name: 'Club Sandwich', price: 'Rs 350' },
+    {
+      name: 'Club Sandwich',
+      price: 'Rs 350',
+      image: '/assets/images/club-sandwich.png',
+    },
     {
       name: 'Mexican Sandwich',
       price: 'Rs 550',
       image: '/assets/images/msand.png',
     },
-    { name: 'Chicken Wrap', price: 'Rs 450' },
-    { name: 'Special Sandwich', price: 'Rs 350' },
-    { name: 'Spin Ring Roll', price: 'Rs 480' },
+    {
+      name: 'Chicken Wrap',
+      price: 'Rs 450',
+      image: '/assets/images/chicken-wrap.png',
+    },
+    {
+      name: 'Special Sandwich',
+      price: 'Rs 350',
+      image: '/assets/images/special-sandwich.png',
+    },
+    {
+      name: 'Spin Ring Roll',
+      price: 'Rs 480',
+      image: '/assets/images/spin-ring-roll.png',
+    },
     { name: 'Dual Doner', price: 'Rs 550', image: '/assets/images/2doner.png' },
   ],
   Pastas: [
@@ -325,7 +457,13 @@ const menuData: Record<
       image: '/assets/images/specialpasta.png',
     },
   ],
-  Desserts: [{ name: 'Brownie', price: 'Rs 280' }],
+  Desserts: [
+    {
+      name: 'Brownie',
+      price: 'Rs 280',
+      image: '/assets/images/brownie.png',
+    },
+  ],
 };
 
 /*
@@ -728,10 +866,14 @@ export default function App() {
         background: '#070707',
         color: '#f5f5f5',
         fontFamily: "'Inter', sans-serif",
-        overflowX: 'hidden',
+        overflowX: 'clip',
       }}
     >
       <style>{`
+  html, body {
+    overflow-x: clip;
+  }
+
   @keyframes float {
     0%,100% { transform: translateY(0); }
     50% { transform: translateY(-16px); }
@@ -903,16 +1045,16 @@ export default function App() {
       >
         <div style={wrap}>
           <div
+            className="px-4 py-2.5 sm:px-7 sm:py-3.5"
             style={{
               background: 'rgba(14,14,14,0.88)',
               border: '1px solid rgba(255,255,255,0.07)',
               backdropFilter: 'blur(24px)',
               borderRadius: 999,
-              padding: '14px 28px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              gap: 20,
+              gap: 12,
             }}
           >
             <button
@@ -933,8 +1075,8 @@ export default function App() {
               <img
                 src={Logo}
                 alt="Big Bite"
+                className={scrolled ? 'h-9 sm:h-[44px]' : 'h-10 sm:h-[54px]'}
                 style={{
-                  height: scrolled ? 44 : 54,
                   width: 'auto',
                   maxWidth: 165,
                   objectFit: 'contain',
@@ -1067,28 +1209,21 @@ export default function App() {
       {/* ── HERO ── */}
       <section
         id="home"
-        style={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          padding: '140px 0 80px',
-        }}
+        className="min-h-screen flex items-center pt-28 pb-14 lg:pt-[140px] lg:pb-20"
       >
         <div style={{ ...wrap, width: '100%' }}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div>
               <div
+                className="px-4 py-2 sm:px-[22px] sm:py-[10px] mb-6 sm:mb-8 tracking-[2px] sm:tracking-[4px]"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  padding: '10px 22px',
                   borderRadius: 999,
                   background: 'rgba(255,183,3,0.06)',
                   border: '1px solid rgba(255,183,3,0.2)',
                   color: '#d8b96d',
                   fontSize: 11,
-                  letterSpacing: 4,
-                  marginBottom: 32,
                   fontWeight: 700,
                 }}
               >
@@ -1098,10 +1233,10 @@ export default function App() {
               <h1
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: 'clamp(90px, 12vw, 200px)',
+                  fontSize: 'clamp(72px, 15vw, 200px)',
                   lineHeight: 0.85,
-                  letterSpacing: '-4px',
-                  margin: '0 0 24px 0',
+                  letterSpacing: '-0.025em',
+                  margin: '0 0 20px 0',
                   fontWeight: 400,
                 }}
               >
@@ -1123,7 +1258,7 @@ export default function App() {
                   fontFamily: "'Bebas Neue', sans-serif",
                   color: '#ffb703',
                   fontSize: 'clamp(24px, 3vw, 48px)',
-                  margin: '0 0 20px 0',
+                  margin: '0 0 16px 0',
                   fontWeight: 400,
                   letterSpacing: 1,
                 }}
@@ -1132,10 +1267,9 @@ export default function App() {
               </h3>
 
               <p
+                className="text-[15px] sm:text-[17px] leading-[1.75] sm:leading-[1.85]"
                 style={{
                   color: '#9e9e9e',
-                  fontSize: 17,
-                  lineHeight: 1.85,
                   maxWidth: 480,
                   margin: 0,
                 }}
@@ -1146,39 +1280,32 @@ export default function App() {
               </p>
 
               <div
-                style={{
-                  display: 'flex',
-                  gap: 16,
-                  marginTop: 38,
-                  flexWrap: 'wrap',
-                }}
+                className="flex flex-wrap gap-3 sm:gap-4 mt-7 sm:mt-[38px]"
               >
                 <a
                   href={WHATSAPP}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bb-btn"
+                  className="bb-btn px-6 py-3.5 sm:px-[34px] sm:py-4 text-sm sm:text-[15px]"
                   style={{
                     ...btnRed,
-                    padding: '16px 34px',
-                    fontSize: 15,
+                    padding: undefined,
+                    fontSize: undefined,
                     textDecoration: 'none',
                   }}
                 >
                   ORDER ON WHATSAPP
                 </a>
                 <button
-                  className="bb-outline"
+                  className="bb-outline px-6 py-3.5 sm:px-[34px] sm:py-4 text-sm sm:text-[15px]"
                   onClick={() => scrollTo('menu')}
                   style={{
                     background: 'none',
                     border: '2px solid rgba(255,255,255,0.2)',
                     color: '#fff',
-                    padding: '16px 34px',
                     borderRadius: 999,
                     fontWeight: 700,
                     cursor: 'pointer',
-                    fontSize: 15,
                     fontFamily: 'inherit',
                     transition: 'border-color 0.3s, background 0.3s',
                   }}
@@ -1190,23 +1317,15 @@ export default function App() {
 
             {/* Video */}
             <div
-              style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                minHeight: 700,
-              }}
+              className="relative flex flex-col lg:flex-row items-center justify-center lg:min-h-[700px] pt-2 lg:pt-0 gap-4 lg:gap-0"
             >
               <video
                 autoPlay
                 muted
                 loop
                 playsInline
-                className="bb-float"
+                className="bb-float w-[230px] sm:w-[270px] lg:w-[290px] max-h-[420px] sm:max-h-[520px] lg:max-h-[580px]"
                 style={{
-                  width: 290,
-                  maxHeight: 580,
                   objectFit: 'contain',
                   borderRadius: 28,
                   filter:
@@ -1216,18 +1335,12 @@ export default function App() {
                 <source src={deliveryVideo} type="video/mp4" />
               </video>
               <div
+                className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:bottom-[22px] w-full sm:w-max max-w-full lg:max-w-[90%] px-4 py-3 sm:px-[18px]"
                 style={{
-                  position: 'absolute',
-                  left: '50%',
-                  marginTop: '50 px',
-                  bottom: 22,
-                  transform: 'translateX(-50%)',
                   display: 'flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   gap: 8,
-                  width: 'max-content',
-                  maxWidth: '90%',
-                  padding: '12px 18px',
                   borderRadius: 999,
                   background: 'rgba(18,18,18,0.82)',
                   border: '1px solid rgba(255,255,255,0.10)',
@@ -1272,11 +1385,8 @@ export default function App() {
               </div>
 
               <div
+                className="absolute top-3 right-2 sm:right-6 lg:top-auto lg:right-[10px] lg:bottom-[80px] px-4 py-3 sm:px-[22px] sm:py-[18px]"
                 style={{
-                  position: 'absolute',
-                  right: 10,
-                  bottom: 80,
-                  padding: '18px 22px',
                   background: '#ff2b3d',
                   color: 'white',
                   borderRadius: 999,
@@ -1285,14 +1395,15 @@ export default function App() {
                 }}
               >
                 <div
-                  style={{ fontSize: 10, letterSpacing: 2, fontWeight: 700 }}
+                  className="text-[9px] sm:text-[10px]"
+                  style={{ letterSpacing: 2, fontWeight: 700 }}
                 >
                   STARTING FROM ONLY
                 </div>
                 <div
+                  className="text-[28px] sm:text-[38px]"
                   style={{
                     fontFamily: "'Bebas Neue', sans-serif",
-                    fontSize: 38,
                     lineHeight: 1,
                   }}
                 >
@@ -1341,27 +1452,14 @@ export default function App() {
                 {deals.map((deal, i) => (
                   <div key={i} style={{ minWidth: '100%' }}>
                     <div
-                      className="grid grid-cols-1 lg:grid-cols-[1fr_240px]"
-                      style={{
-                        minHeight: 240,
-                      }}
+                      className="grid grid-cols-1 lg:grid-cols-[1fr_240px] lg:min-h-[240px]"
                     >
                       {/* DEAL CONTENT */}
                       <div
-                        style={{
-                          padding: '32px 36px',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          justifyContent: 'center',
-                        }}
+                        className="p-5 sm:p-8 lg:px-9 lg:py-8 flex flex-col justify-center"
                       >
                         <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 12,
-                            marginBottom: 18,
-                          }}
+                          className="flex items-center gap-3 mb-4 pr-20 sm:pr-0"
                         >
                           <span
                             style={{
@@ -1381,7 +1479,7 @@ export default function App() {
                           </span>
                           <h3
                             style={{
-                              fontSize: 'clamp(28px, 3vw, 42px)',
+                              fontSize: 'clamp(24px, 4vw, 42px)',
                               lineHeight: 1,
                               margin: 0,
                               color: '#fff',
@@ -1407,12 +1505,7 @@ export default function App() {
                         </div>
 
                         <div
-                          style={{
-                            display: 'grid',
-                            gridTemplateColumns:
-                              'repeat(auto-fit, minmax(175px, 1fr))',
-                            gap: 10,
-                          }}
+                          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
                         >
                           {deal.items.map((item, j) => (
                             <div
@@ -1447,53 +1540,47 @@ export default function App() {
 
                       {/* RIGHT PRICE PANEL */}
                       <div
+                        className="p-5 sm:px-7 sm:py-6 lg:px-[26px] lg:py-7 border-t lg:border-t-0 lg:border-l border-white/[0.07] flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-4 lg:gap-0 text-left lg:text-center"
                         style={{
-                          padding: '28px 26px',
-                          borderLeft: '1px solid rgba(255,255,255,0.07)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          textAlign: 'center',
                           background:
                             'radial-gradient(circle at center, rgba(255,183,3,0.08), transparent 60%)',
                         }}
                       >
-                        <div
-                          style={{
-                            fontSize: 10,
-                            letterSpacing: 3,
-                            fontWeight: 800,
-                            color: 'rgba(255,255,255,0.45)',
-                            marginBottom: 8,
-                          }}
-                        >
-                          ONLY
-                        </div>
+                        <div>
+                          <div
+                            style={{
+                              fontSize: 10,
+                              letterSpacing: 3,
+                              fontWeight: 800,
+                              color: 'rgba(255,255,255,0.45)',
+                              marginBottom: 4,
+                            }}
+                          >
+                            ONLY
+                          </div>
 
-                        <div
-                          style={{
-                            fontFamily: "'Bebas Neue', sans-serif",
-                            fontSize: 46,
-                            lineHeight: 1,
-                            color: '#ffb703',
-                            marginBottom: 18,
-                          }}
-                        >
-                          {deal.price}
+                          <div
+                            className="text-[36px] sm:text-[42px] lg:text-[46px] lg:mb-[18px]"
+                            style={{
+                              fontFamily: "'Bebas Neue', sans-serif",
+                              lineHeight: 1,
+                              color: '#ffb703',
+                            }}
+                          >
+                            {deal.price}
+                          </div>
                         </div>
 
                         <a
                           href={WHATSAPP}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="bb-btn"
+                          className="bb-btn lg:w-full"
                           style={{
                             ...btnRed,
                             textDecoration: 'none',
                             padding: '12px 22px',
                             fontSize: 13,
-                            width: '100%',
                           }}
                         >
                           Order Deal
@@ -1507,14 +1594,11 @@ export default function App() {
 
             {/* SIDE ARROWS ONLY */}
             <button
+              type="button"
+              aria-label="Previous deal"
               onClick={prev}
+              className="absolute top-5 right-16 sm:right-auto sm:top-1/2 sm:-left-3 lg:-left-[18px] sm:-translate-y-1/2 w-9 h-9 sm:w-[42px] sm:h-[42px]"
               style={{
-                position: 'absolute',
-                left: -18,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: 42,
-                height: 42,
                 borderRadius: '50%',
                 background: 'rgba(18,18,18,0.96)',
                 border: '1px solid rgba(255,255,255,0.14)',
@@ -1530,14 +1614,11 @@ export default function App() {
             </button>
 
             <button
+              type="button"
+              aria-label="Next deal"
               onClick={next}
+              className="absolute top-5 right-5 sm:top-1/2 sm:-right-3 lg:-right-[18px] sm:-translate-y-1/2 w-9 h-9 sm:w-[42px] sm:h-[42px]"
               style={{
-                position: 'absolute',
-                right: -18,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: 42,
-                height: 42,
                 borderRadius: '50%',
                 background: 'rgba(18,18,18,0.96)',
                 border: '1px solid rgba(255,255,255,0.14)',
@@ -1583,9 +1664,9 @@ export default function App() {
         </div>
       </section>
       {/* ── MENU ── */}
-      <section id="menu" style={{ padding: '60px 0' }}>
+      <section id="menu" className="py-10 sm:py-[60px]">
         <div style={wrap}>
-          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <div className="text-center mb-8 sm:mb-14">
             <div style={sectionLabel}>Freshly Crafted Menu</div>
             <h2 style={sectionTitle}>
               Explore The <span style={{ color: '#ff2b3d' }}>Flavor</span>
@@ -1594,21 +1675,14 @@ export default function App() {
 
           {/* Tabs */}
           <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 8,
-              justifyContent: 'center',
-              marginBottom: 44,
-            }}
+            className="flex flex-wrap gap-2 justify-center mb-8 sm:mb-11"
           >
             {categories.map((cat) => (
               <button
                 key={cat}
-                className="bb-tab"
+                className="bb-tab px-3.5 py-2 sm:px-[18px] sm:py-[9px] text-xs sm:text-[13px]"
                 onClick={() => setActiveCategory(cat)}
                 style={{
-                  padding: '9px 18px',
                   borderRadius: 999,
                   border: '1px solid',
                   borderColor:
@@ -1622,7 +1696,6 @@ export default function App() {
                   color: activeCategory === cat ? '#fff' : '#888',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  fontSize: 13,
                   transition: 'all 0.3s ease',
                   fontFamily: 'inherit',
                 }}
@@ -1660,6 +1733,10 @@ export default function App() {
                       <img
                         src={item.image}
                         alt={item.name}
+                        onError={(e) => {
+                          const box = e.currentTarget.parentElement;
+                          if (box) box.style.display = 'none';
+                        }}
                         style={{
                           width: '100%',
                           height: '100%',
@@ -2022,10 +2099,9 @@ export default function App() {
 
       <section
         id="about"
+        className="mx-auto px-5 py-12 sm:px-6 sm:py-[70px]"
         style={{
           maxWidth: '1400px',
-          margin: '0 auto',
-          padding: '70px 24px',
         }}
       >
         {/* TOP CONTENT */}
@@ -2054,7 +2130,7 @@ export default function App() {
               fontSize: 'clamp(38px, 5vw, 70px)',
               lineHeight: 0.95,
               margin: '20px 0',
-              letterSpacing: '-2px',
+              letterSpacing: '-0.02em',
             }}
           >
             MORE THAN JUST
@@ -2070,12 +2146,11 @@ export default function App() {
           </h2>
 
           <p
+            className="text-[15px] sm:text-[18px] leading-[1.75] sm:leading-[1.9]"
             style={{
               maxWidth: '900px',
               margin: '0 auto',
               color: 'rgba(255,255,255,.65)',
-              fontSize: '18px',
-              lineHeight: 1.9,
             }}
           >
             Big Bite delivers premium burgers, pizzas, shawarmas and loaded fast
@@ -2087,26 +2162,23 @@ export default function App() {
         {/* GRID */}
 
         <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit,minmax(450px,1fr))',
-            gap: '30px',
-            alignItems: 'stretch',
-          }}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-[30px] items-stretch"
         >
           {/* LEFT IMAGE */}
 
           <div
+            className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] min-h-[340px] sm:min-h-[440px] lg:min-h-[520px]"
             style={{
-              position: 'relative',
-              borderRadius: '32px',
-              overflow: 'hidden',
-              minHeight: '520px',
+              background:
+                'radial-gradient(circle at top right, rgba(255,43,61,0.22), #121212 65%)',
             }}
           >
             <img
-              src="../../public/assets/images/about.jpg"
+              src="/assets/images/about.jpg"
               alt="Big Bite"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
               style={{
                 width: '100%',
                 height: '100%',
@@ -2124,12 +2196,7 @@ export default function App() {
             />
 
             <div
-              style={{
-                position: 'absolute',
-                bottom: '25px',
-                left: '35px',
-                right: '35px',
-              }}
+              className="absolute bottom-5 left-5 right-5 sm:bottom-[25px] sm:left-[35px] sm:right-[35px]"
             >
               <span
                 style={{
@@ -2138,6 +2205,7 @@ export default function App() {
                   borderRadius: '999px',
                   fontSize: '13px',
                   letterSpacing: '2px',
+                  display: 'inline-block',
                 }}
               >
                 Big Bite Experience
@@ -2146,9 +2214,9 @@ export default function App() {
               <h3
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: 'clamp(40px,4vw,65px)',
+                  fontSize: 'clamp(36px,4vw,65px)',
                   lineHeight: '.9',
-                  margin: '20px 0',
+                  margin: '16px 0',
                 }}
               >
                 TASTE THE
@@ -2157,10 +2225,12 @@ export default function App() {
               </h3>
 
               <p
+                className="text-sm sm:text-base"
                 style={{
                   color: 'rgba(255,255,255,.8)',
-                  lineHeight: 1.8,
+                  lineHeight: 1.75,
                   maxWidth: '500px',
+                  margin: 0,
                 }}
               >
                 A comfortable dine-in experience, delicious meals and
@@ -2172,14 +2242,10 @@ export default function App() {
           {/* RIGHT CARD */}
 
           <div
+            className="rounded-[24px] sm:rounded-[32px] p-6 sm:p-[35px] flex flex-col justify-between"
             style={{
               background: 'linear-gradient(135deg,#090909,#040404)',
               border: '1px solid rgba(255,255,255,.06)',
-              borderRadius: '32px',
-              padding: '35px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
             }}
           >
             <div>
@@ -2193,7 +2259,7 @@ export default function App() {
                   borderRadius: '999px',
                   fontSize: '13px',
                   letterSpacing: '2px',
-                  marginBottom: '30px',
+                  marginBottom: '24px',
                 }}
               >
                 Local Favorite Spot
@@ -2202,9 +2268,9 @@ export default function App() {
               <h3
                 style={{
                   fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: 'clamp(40px,4vw,65px)',
+                  fontSize: 'clamp(36px,4vw,65px)',
                   lineHeight: '.9',
-                  marginBottom: '25px',
+                  marginBottom: '20px',
                 }}
               >
                 GOOD FOOD
@@ -2213,10 +2279,9 @@ export default function App() {
               </h3>
 
               <p
+                className="text-[15px] sm:text-[18px] leading-[1.8] sm:leading-[2]"
                 style={{
                   color: 'rgba(255,255,255,.75)',
-                  lineHeight: 2,
-                  fontSize: '18px',
                 }}
               >
                 From cheesy pizzas to juicy burgers and signature shawarmas, Big
@@ -2225,17 +2290,11 @@ export default function App() {
               </p>
 
               <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2,1fr)',
-                  gap: '20px',
-                  marginTop: '40px',
-                }}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mt-7 sm:mt-10"
               >
                 <div
+                  className="p-4 sm:p-[25px] rounded-[20px] sm:rounded-[24px]"
                   style={{
-                    padding: '25px',
-                    borderRadius: '24px',
                     background: 'rgba(255,255,255,.03)',
                   }}
                 >
@@ -2263,9 +2322,8 @@ export default function App() {
                 </div>
 
                 <div
+                  className="p-4 sm:p-[25px] rounded-[20px] sm:rounded-[24px]"
                   style={{
-                    padding: '25px',
-                    borderRadius: '24px',
                     background: 'rgba(255,255,255,.03)',
                   }}
                 >
@@ -2294,19 +2352,13 @@ export default function App() {
             </div>
 
             <div
-              style={{
-                display: 'flex',
-                gap: '18px',
-                marginTop: '45px',
-                flexWrap: 'wrap',
-              }}
+              className="flex flex-wrap gap-3 sm:gap-[18px] mt-7 sm:mt-[45px]"
             >
               <a
                 href="#menu"
-                className="bb-btn"
+                className="bb-btn px-6 py-3.5 sm:px-[34px] sm:py-[18px] text-sm sm:text-base"
                 style={{
                   textDecoration: 'none',
-                  padding: '18px 34px',
                   borderRadius: '999px',
                   background: '#ff2b3d',
                   color: '#fff',
@@ -2320,9 +2372,9 @@ export default function App() {
                 href="https://wa.me/923137788169"
                 target="_blank"
                 rel="noreferrer"
+                className="px-6 py-3.5 sm:px-[34px] sm:py-[18px] text-sm sm:text-base"
                 style={{
                   textDecoration: 'none',
-                  padding: '18px 34px',
                   borderRadius: '999px',
                   border: '1px solid rgba(255,255,255,.1)',
                   color: '#fff',
@@ -2458,19 +2510,14 @@ export default function App() {
       {/* ── CTA ── */}
       <section
         id="order"
+        className="mx-auto my-14 sm:my-24 lg:my-[120px] px-4 sm:px-6"
         style={{
           maxWidth: '1400px',
-          margin: '120px auto',
-          padding: '0 24px',
         }}
       >
         <div
+          className="relative overflow-hidden text-center rounded-[28px] sm:rounded-[40px] px-5 py-14 sm:px-10 sm:py-24 lg:py-[120px]"
           style={{
-            position: 'relative',
-            overflow: 'hidden',
-            borderRadius: '40px',
-            padding: '120px 40px',
-            textAlign: 'center',
             background:
               'radial-gradient(circle at center, rgba(255,43,61,0.22), #050505 65%)',
             border: '1px solid rgba(255,255,255,0.05)',
@@ -2481,7 +2528,7 @@ export default function App() {
           <span
             style={{
               display: 'inline-block',
-              padding: '12px 28px',
+              padding: '10px 24px',
               borderRadius: '999px',
               background: 'rgba(255,43,61,.12)',
               border: '1px solid rgba(255,43,61,.25)',
@@ -2497,11 +2544,11 @@ export default function App() {
           {/* HEADING */}
 
           <h2
+            className="my-6 sm:mt-[35px] sm:mb-[25px]"
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
               fontSize: 'clamp(40px,4vw,65px)',
               lineHeight: '.9',
-              margin: '35px 0 25px',
             }}
           >
             TASTE THE
@@ -2519,12 +2566,11 @@ export default function App() {
           {/* TEXT */}
 
           <p
+            className="text-base sm:text-[20px] leading-[1.7] sm:leading-[1.8]"
             style={{
               maxWidth: '700px',
               margin: '0 auto',
               color: 'rgba(255,255,255,.75)',
-              fontSize: '20px',
-              lineHeight: 1.8,
             }}
           >
             Fresh burgers, loaded pizzas, shawarmas and unforgettable flavor
@@ -2534,57 +2580,30 @@ export default function App() {
           {/* BUTTONS */}
 
           <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              gap: '18px',
-              flexWrap: 'wrap',
-              marginTop: '45px',
-            }}
+            className="flex justify-center gap-4 flex-wrap mt-8 sm:mt-[45px]"
           >
             <a
               href="https://wa.me/923137788169"
               target="_blank"
               rel="noreferrer"
-              className="bb-btn"
+              className="bb-btn px-8 py-4 sm:px-[38px] sm:py-[18px] text-[15px] sm:text-[17px]"
               style={{
                 textDecoration: 'none',
-                padding: '18px 38px',
                 borderRadius: '999px',
                 background: '#ff2b3d',
                 color: '#fff',
                 fontWeight: 700,
-                fontSize: '17px',
               }}
             >
               Whatsapp Now
             </a>
-
-            {/* <a
-              href="tel:03137788169"
-              style={{
-                textDecoration: 'none',
-                padding: '18px 38px',
-                borderRadius: '999px',
-                background: '#fff',
-                color: '#111',
-                fontWeight: 700,
-                fontSize: '17px',
-              }}
-            >
-              Call Us
-            </a> */}
           </div>
 
           {/* BOTTOM INFO */}
 
           <div
+            className="flex justify-center flex-wrap gap-4 sm:gap-10 mt-8 sm:mt-[55px] text-sm sm:text-base"
             style={{
-              display: 'flex',
-              justifyContent: 'center',
-              gap: '40px',
-              flexWrap: 'wrap',
-              marginTop: '55px',
               color: 'rgba(255,255,255,.7)',
             }}
           >
@@ -2609,18 +2628,14 @@ export default function App() {
 
       {/* ── FOOTER ── */}
       <footer
+        className="mx-auto pt-14 pb-8 px-5 sm:pt-[100px] sm:pb-10 sm:px-6"
         style={{
           maxWidth: '1400px',
-          margin: '0 auto',
-          padding: '100px 24px 40px',
         }}
       >
         <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-[50px] pb-10 sm:pb-[50px]"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))',
-            gap: '50px',
-            paddingBottom: '50px',
             borderBottom: '1px solid rgba(255,255,255,.06)',
           }}
         >
@@ -2797,22 +2812,21 @@ export default function App() {
             >
               <input
                 placeholder="Your email"
+                className="min-w-0 w-full flex-1"
                 style={{
-                  flex: 1,
                   background: '#111',
                   border: '1px solid rgba(255,255,255,.08)',
                   color: '#fff',
-                  padding: '16px',
+                  padding: '14px 16px',
                   borderRadius: '999px',
                   outline: 'none',
                 }}
               />
 
               <button
-                className="bb-btn"
+                className="bb-btn shrink-0 px-5 sm:px-7 py-3.5 sm:py-4"
                 style={{
                   border: 'none',
-                  padding: '16px 28px',
                   borderRadius: '999px',
                   background: '#ff2b3d',
                   color: '#fff',
@@ -2829,22 +2843,15 @@ export default function App() {
         {/* BOTTOM */}
 
         <div
+          className="mt-8 flex flex-wrap justify-between gap-4 text-xs sm:text-sm"
           style={{
-            marginTop: '35px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '20px',
             color: 'rgba(255,255,255,.45)',
           }}
         >
           <span>© 2026 Big Bite. All rights reserved.</span>
 
           <div
-            style={{
-              display: 'flex',
-              gap: '25px',
-            }}
+            className="flex flex-wrap gap-4 sm:gap-6"
           >
             <span>Privacy Policy</span>
             <span>Terms of Service</span>
@@ -2854,13 +2861,11 @@ export default function App() {
       </footer>
       {/* ── FLOATING CART BUTTON (above WhatsApp) ── */}
       <button
+        type="button"
+        aria-label="Open cart"
         onClick={() => setCartOpen(true)}
+        className="fixed right-4 bottom-[86px] sm:right-[25px] sm:bottom-[108px] w-14 h-14 sm:w-[60px] sm:h-[60px]"
         style={{
-          position: 'fixed',
-          bottom: '115px',
-          right: '25px',
-          width: '60px',
-          height: '60px',
           borderRadius: '50%',
           background: 'linear-gradient(135deg, #ff2b3d, #b50018)',
           border: 'none',
@@ -3895,19 +3900,15 @@ export default function App() {
         href="https://wa.me/923137788169"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed right-4 bottom-4 sm:right-[25px] sm:bottom-[25px] w-14 h-14 sm:w-[68px] sm:h-[68px] text-[30px] sm:text-[38px]"
         style={{
-          position: 'fixed',
-          bottom: '25px',
-          right: '25px',
-          width: '80px',
-          height: '75px',
           borderRadius: '50%',
           background: '#25D366',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           color: '#fff',
-          fontSize: '50px',
           textDecoration: 'none',
           zIndex: 9999,
           boxShadow: '0 0 25px rgba(37,211,102,.5)',
